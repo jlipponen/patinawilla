@@ -6,6 +6,11 @@ interface ContactProps {}
 
 export function Contact(_: ContactProps) {
 	const { t } = useTranslation();
+
+	const exceptionalHours = [
+		{ dateKey: 'exceptionalHours.christmasVacation', time: `${t('hours.Closed')} 22.12.2025 - 06.01.2026` },
+	];
+
 	const hours = [
 		{ dayKey: 'hours.Monday', time: '10:00–17:00' },
 		{ dayKey: 'hours.Tuesday', time: '10:00–17:00' },
@@ -68,7 +73,19 @@ export function Contact(_: ContactProps) {
 								))}
 							</tbody>
 						</table>
-						</div>
+
+						<h4 className="card-subheading">{t('contact.exceptionalHours')}</h4>
+						<table className="hours-table" aria-hidden={false}>
+							<tbody>
+								{exceptionalHours.map((h) => (
+									<tr key={h.dateKey}>
+										<td className="day">{t(h.dateKey)}</td>
+										<td className="time">{h.time}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
 
 						<div className="contact-card map-card" aria-labelledby="address-heading">
 							<h3 id="address-heading" className="card-heading">{t('contact.address')}</h3>

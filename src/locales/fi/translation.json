@@ -65,10 +65,14 @@
         "phone": "Puhelin",
         "social": "Sosiaalinen media",
         "openingHours": "Aukioloajat",
+        "exceptionalHours": "Poikkeukselliset aukioloajat",
         "address": "Osoite",
         "openInMaps": "Avaa Google Mapsissa",
         "openMapsLabel": "Avaa Google Mapsissa uudessa välilehdessä",
         "mapTitle": "Kartta: Friitalantie 11 C 4, Ulvila"
+    },
+    "exceptionalHours": {
+        "christmasVacation": "Joululoma"
     },
     "hours": {
         "Monday": "Maanantai",

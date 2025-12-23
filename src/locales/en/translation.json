@@ -65,10 +65,14 @@
         "phone": "Phone",
         "social": "Social media",
         "openingHours": "Opening hours",
+        "exceptionalHours": "Exceptional opening hours",
         "address": "Address",
         "openInMaps": "Open in Google Maps",
         "openMapsLabel": "Open in Google Maps in a new tab",
         "mapTitle": "Map: Friitalantie 11 C 4, Ulvila"
+    },
+    "exceptionalHours": {
+        "christmasVacation": "Christmas vacation"
     },
     "hours": {
         "Monday": "Monday",
