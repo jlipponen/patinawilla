@@ -45,3 +45,11 @@ jobs:
             --metadata-directive REPLACE \
             --cache-control "no-cache, max-age=0, must-revalidate" \
             --content-type "text/html"
+
+      - name: Set opening-hours.json cache headers
+        run: |
+          set -euo pipefail
+          aws s3 cp s3://${{ vars.AWS_S3_BUCKET_NAME }}/opening-hours.json s3://${{ vars.AWS_S3_BUCKET_NAME }}/opening-hours.json \
+            --metadata-directive REPLACE \
+            --cache-control "no-cache, max-age=0, must-revalidate" \
+            --content-type "application/json"
