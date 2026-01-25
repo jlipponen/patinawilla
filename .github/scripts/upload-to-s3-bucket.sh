@@ -74,7 +74,7 @@ else
         if [[ "$SOURCE_PATH" != */ ]]; then
             SOURCE_PATH="${SOURCE_PATH}/"
         fi
-        
+
         if [ -z "$TARGET_PATH" ]; then
             # Upload to root of bucket
             echo "Uploading all contents from $SOURCE_PATH to S3 bucket $S3_BUCKET_NAME..."
@@ -87,6 +87,6 @@ else
             aws s3 sync "$SOURCE_PATH" "s3://$S3_BUCKET_NAME$TARGET_PATH"
         fi
     fi
-    
+
     echo "Upload completed successfully."
 fi

@@ -1,25 +1,48 @@
 // Moved from routes/Contact.tsx
 import { useTranslation } from 'react-i18next';
 import { FaFacebook, FaInstagram } from 'react-icons/fa';
+import {
+	useOpeningHours,
+	type ExceptionalHoursRange,
+} from '../lib/useOpeningHours';
 
 interface ContactProps {}
 
+/**
+ * Format an exceptional hours range as a display string.
+ * Single day: "22.12.2042"
+ * Range: "22. - 24.12.2042"
+ */
+function formatExceptionalRange(range: ExceptionalHoursRange): string {
+	const startDay = range.startDate.getDate();
+	const startMonth = range.startDate.getMonth() + 1;
+	const startYear = range.startDate.getFullYear();
+
+	const endDay = range.endDate.getDate();
+	const endMonth = range.endDate.getMonth() + 1;
+	const endYear = range.endDate.getFullYear();
+
+	const isSameDay =
+		startDay === endDay &&
+		startMonth === endMonth &&
+		startYear === endYear;
+
+	if (isSameDay) {
+		return `${startDay}.${startMonth}.${startYear}`;
+	}
+
+	// Check if same month and year for shorter format
+	if (startMonth === endMonth && startYear === endYear) {
+		return `${startDay}. - ${endDay}.${endMonth}.${endYear}`;
+	}
+
+	// Different months or years
+	return `${startDay}.${startMonth}.${startYear} - ${endDay}.${endMonth}.${endYear}`;
+}
+
 export function Contact(_: ContactProps) {
 	const { t } = useTranslation();
-
-	const exceptionalHours = [
-		{ dateKey: 'exceptionalHours.christmasVacation', time: `${t('hours.Closed')} 22.12.2025 - 06.01.2026` },
-	];
-
-	const hours = [
-		{ dayKey: 'hours.Monday', time: '10:00–17:00' },
-		{ dayKey: 'hours.Tuesday', time: '10:00–17:00' },
-		{ dayKey: 'hours.Wednesday', time: '10:00–17:00' },
-		{ dayKey: 'hours.Thursday', time: '10:00–17:00' },
-		{ dayKey: 'hours.Friday', time: '10:00–17:00' },
-		{ dayKey: 'hours.Saturday', time: t('hours.Closed') },
-		{ dayKey: 'hours.Sunday', time: t('hours.Closed') },
-	];
+	const { normalHours, exceptionalHours, loading } = useOpeningHours();
 
 	const mapQuery = encodeURIComponent('Friitalantie 11, 28400 Ulvila');
 	const mapSrc = `https://www.google.com/maps?q=${mapQuery}&hl=fi&z=15&output=embed`;
@@ -63,28 +86,41 @@ export function Contact(_: ContactProps) {
 
 					<div className="contact-card hours-card" aria-labelledby="opening-hours-heading">
 						<h3 id="opening-hours-heading" className="card-heading">{t('contact.openingHours')}</h3>
-						<table className="hours-table" aria-hidden={false}>
-							<tbody>
-								{hours.map((h) => (
-									<tr key={h.dayKey}>
-										<td className="day">{t(h.dayKey)}</td>
-										<td className="time">{h.time}</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
+						{loading ? (
+							<p>{t('portfolio.loading')}</p>
+						) : (
+							<table className="hours-table" aria-hidden={false}>
+								<tbody>
+									{normalHours.map((h) => (
+										<tr key={h.dayKey}>
+											<td className="day">{t(h.dayKey)}</td>
+											<td className="time">{h.closed ? t('hours.Closed') : h.time}</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						)}
 
-						<h4 className="card-subheading">{t('contact.exceptionalHours')}</h4>
-						<table className="hours-table" aria-hidden={false}>
-							<tbody>
-								{exceptionalHours.map((h) => (
-									<tr key={h.dateKey}>
-										<td className="day">{t(h.dateKey)}</td>
-										<td className="time">{h.time}</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
+						{exceptionalHours.length > 0 && (
+							<>
+								<h4 className="card-subheading">{t('contact.exceptionalHours')}</h4>
+								<table className="hours-table" aria-hidden={false}>
+									<tbody>
+										{exceptionalHours.map((range) => {
+											const dateKey = `${range.startDate.toISOString()}-${range.endDate.toISOString()}`;
+											const dateStr = formatExceptionalRange(range);
+											const timeStr = range.closed ? t('hours.Closed') : range.time;
+											return (
+												<tr key={dateKey}>
+													<td className="day">{dateStr}</td>
+													<td className="time">{timeStr}</td>
+												</tr>
+											);
+										})}
+									</tbody>
+								</table>
+							</>
+						)}
 					</div>
 
 						<div className="contact-card map-card" aria-labelledby="address-heading">

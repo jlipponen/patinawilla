@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-01-25T15:42:16.218Z",
+  "normalOpeningHours": {
+    "Maanantai": {
+      "closed": false,
+      "start": "10:00",
+      "end": "17:00"
+    },
+    "Tiistai": {
+      "closed": false,
+      "start": "10:00",
+      "end": "17:00"
+    },
+    "Keskiviikko": {
+      "closed": false,
+      "start": "10:00",
+      "end": "17:00"
+    },
+    "Torstai": {
+      "closed": false,
+      "start": "10:00",
+      "end": "17:00"
+    },
+    "Perjantai": {
+      "closed": false,
+      "start": "10:00",
+      "end": "17:00"
+    },
+    "Lauantai": {
+      "closed": true
+    },
+    "Sunnuntai": {
+      "closed": true
+    }
+  },
+  "exceptionalOpeningHours": [
+  ]
+}
